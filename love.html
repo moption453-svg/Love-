@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do you love me?</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #ffe6f0;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.2em;
+    margin-bottom: 50px;
+    color: #ff3399;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 1.3em;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yes {
+    background-color: #ff66b3;
+    color: white;
+  }
+
+  #no {
+    background-color: #cccccc;
+  }
+
+  /* Popup for teddy animation */
+  #popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  #popup .teddies {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #popup img {
+    width: 150px;
+    margin: 0 20px;
+    animation: hug 2s infinite alternate;
+  }
+
+  @keyframes hug {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(-5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  /* Hearts animation */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: float 3s linear infinite;
+  }
+
+  .heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateY(-500px) rotate(-45deg); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Do you love me?</h1>
+<button id="yes">Yes</button>
+<button id="no">No</button>
+
+<div id="popup">
+  <div class="teddies">
+    <img src="https://i.postimg.cc/kX7Vd4hq/teddy-male.png" alt="Male Teddy">
+    <img src="https://i.postimg.cc/wMTb5Y4h/teddy-female.png" alt="Female Teddy">
+  </div>
+</div>
+
+<audio id="chime" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const popup = document.getElementById('popup');
+const chime = document.getElementById('chime');
+
+// Move 'No' button randomly when hovered
+noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+// Show popup with teddies, hearts, and play sound on 'Yes'
+yesBtn.addEventListener('click', () => {
+    popup.style.display = 'flex';
+    chime.play();
+
+    // Generate hearts continuously
+    for(let i = 0; i < 50; i++) {
+        createHeart();
+    }
+});
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
