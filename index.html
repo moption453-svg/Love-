@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#ffe6f0;
+  text-align:center;
+  overflow-x:hidden;
+}
+.hidden{display:none;}
+
+.card{
+  background:#ff69b4;
+  color:white;
+  padding:30px;
+  margin:50px auto;
+  width:85%;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+button{
+  background:#fff;
+  color:#ff1493;
+  border:none;
+  padding:12px 25px;
+  border-radius:25px;
+  font-size:16px;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+.cake{
+  font-size:50px;
+  margin:10px;
+}
+
+.typing{
+  font-size:24px;
+  margin-top:20px;
+}
+
+.break{
+  font-family:cursive;
+  font-size:18px;
+}
+
+.balloon{
+  position:fixed;
+  bottom:-100px;
+  font-size:40px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{bottom:-100px;}
+  to{bottom:110%;}
+}
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:pop 4s linear infinite;
+}
+@keyframes pop{
+  from{opacity:1; transform:translateY(0);}
+  to{opacity:0; transform:translateY(-200px);}
+}
+
+.letter{
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="card">
+  <h2>🎉 Time to Celebrate 🎉</h2>
+  <button onclick="showPage2()">Let's Celebrate</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+  <div class="cake">🎂</div>
+  <div class="cake">🎂🎂</div>
+  <div class="cake">🎂🎂🎂</div>
+
+  <div class="typing" id="typeText"></div>
+  <div class="break">It's your special day 💖</div>
+
+  <button onclick="showPage3()">Message for you</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="hidden">
+  <p>💌 My Message 💌</p>
+  <p>
+    Tum meri zindagi ka sab se khoobsurat hissa ho ❤️  
+    Har din tumhari wajah se special hota hai.
+  </p>
+
+  <img src="your-photo.jpg" width="200" style="border-radius:15px">
+
+  <br>
+  <button onclick="showPage4()">One Last Time</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="hidden">
+  <h2>A Special Letter</h2>
+  <p style="color:white;">Just for you on your special day</p>
+
+  <div class="letter" onclick="openLetter()">
+    📩 Tap to Open
+  </div>
+</div>
+
+<!-- LETTER -->
+<div id="letterPage" class="hidden">
+  <div class="letter">
+    <p>
+      My Dear ❤️  
+      Tum meri dua, meri khushi aur meri zindagi ho.  
+      Happy Birthday meri jaan 🎂
+    </p>
+  </div>
+  <button onclick="restart()">Read Again</button>
+</div>
+
+<script>
+function showPage2(){
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+  typeWriter();
+  balloons();
+}
+
+function showPage3(){
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+}
+
+function showPage4(){
+  page3.classList.add("hidden");
+  page4.classList.remove("hidden");
+}
+
+function openLetter(){
+  page4.classList.add("hidden");
+  letterPage.classList.remove("hidden");
+  hearts();
+}
+
+function restart(){
+  location.reload();
+}
+
+const text = "Happy Birthday Madam G 🎉";
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    typeText.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter,80);
+  }
+}
+
+function balloons(){
+  for(let i=0;i<10;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML="🎈";
+    b.style.left=Math.random()*100+"%";
+    document.body.appendChild(b);
+  }
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"%";
+    h.style.top="100%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },300);
+}
+</script>
+
+</body>
+</html>
